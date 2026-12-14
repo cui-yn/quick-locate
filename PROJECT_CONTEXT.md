@@ -29,12 +29,12 @@
 
 ## 3. Flutter 闯关式学习路线 & 当前进度
 
-📍 **当前进度：正在进行【第 1 关】**（已初始化工程，准备亲手写第一个页面）
+📍 **当前进度：已完成【第 1 关】**（首页上半屏静态布局与 Widget 测试已完成，下一步学习模式切换。320 宽度下的 150% 大字体适配待处理。）
 
 | 关卡 | 学习目标 | 掌握的核心 Flutter 技能 | 状态 |
 | :--- | :--- | :--- | :--- |
-| 第 1 关 | 创建工程，对照 Figma 01 页画出「极简日常」上半屏静态大字区 | `Scaffold`、`SafeArea`、`Column`/`Row`、`Padding`、`Container`/`BoxDecoration`、`TextStyle` | 🚧 进行中 |
-| 第 2 关 | 实现右上角「建筑模式 ⇄ 方位模式」点击切换 & 底部 `分享位置` / `SOS` 栏 | `StatefulWidget`、`setState`、`Expanded`、按钮点击事件 | ⬜ 待解锁 |
+| 第 1 关 | 创建工程，对照 Figma 01 页画出「极简日常」上半屏静态大字区 | `Scaffold`、`SafeArea`、`Column`/`Row`、`Padding`、`Container`/`BoxDecoration`、`TextStyle` | ✅ 已完成 |
+| 第 2 关 | 实现右上角「建筑模式 ⇄ 方位模式」点击切换 & 底部 `分享位置` / `SOS` 栏 | `StatefulWidget`、`setState`、`Expanded`、按钮点击事件 | 待开始 |
 | 第 3 关 | 绘制无边框极简小地图锚点 + 模拟朝向滑块（体验转身刷新左右建筑） | `Stack`/`Positioned`、`CustomPainter`、纯 Dart 相对方位角算法与单元测试 | ⬜ 待解锁 |
 | 第 4 关 | 完成 03 紧急救援纯黑页、04 SOS 强光频闪页、05 底部极简分享弹窗 | `Navigator` 页面跳转、`ThemeData` 主题、`showModalBottomSheet`、`AnimationController` | ⬜ 待解锁 |
 | 第 5 关 | 接入真 GPS、手机罗盘、高德逆地理编码 API 与微信/QQ 系统分享 | Android 权限配置、异步 `Future`/`Stream`、`dio` 网络请求、`ChangeNotifier` 分层架构、`share_plus` | ⬜ 待解锁 |
@@ -42,6 +42,8 @@
 
 ## 4. 新设备快速继续指南
 
+按[项目教练规则](.agents/rules/flutter_coach.md)继续学习。结合已有的 Android 经验，优先讲解适合当前业务的工程方案和选型取舍，再分步练习。保持设计质量，避免过度设计，由学习者亲手实现。
+
 在另一台电脑拉取本仓库后，用 Antigravity 打开本项目目录，新开对话发一句即可无缝续接：
 
-> 「请先阅读项目根目录的 PROJECT_CONTEXT.md，按照教练模式继续带我完成第 X 关。」
+> 「请先阅读 PROJECT_CONTEXT.md 和 .agents/rules/flutter_coach.md，按照教练模式继续带我完成第 X 关。」
