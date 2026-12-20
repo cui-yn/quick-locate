@@ -22,10 +22,12 @@
   - **南方模式**：利用高德逆地理编码周边显眼 POI 方位角 $\theta_{\text{poi}}$ 与手机磁力计航向角 $\theta_{\text{user}}$ 计算相对方向角 $\Delta\theta = (\theta_{\text{poi}} - \theta_{\text{user}} + 360^\circ) \bmod 360^\circ$，实时输出「正对面 / 右手边 / 左手边 / 背靠」，不提东南西北。
   - **北方模式**：利用高德 `roadinters` 道路交叉口数据 + 指南针方位，输出「某路与某街交叉口东北角 + 距离 + 面朝方向」。
 - **推荐核心依赖（后续按关卡逐步引入）**：
+  - `go_router`（声明式路由与 Deep Link，第 4 关引入，适配第 6 关桌面小组件直达页面）
+  - `flutter_riverpod`（状态管理与依赖注入，第 5 关引入，优先手写 `Notifier` / `StreamProvider` / `AsyncNotifier`）
   - `geolocator`（原生 GPS 与精度半径）、`flutter_compass`（指南针朝向）、`dio`（高德 Web API）
   - `share_plus`（免微信企业认证的系统原生分享，支持微信/QQ/短信）
   - `home_widget`（Android 桌面小组件与静默刷新）
-- **架构**：遵循 Flutter 官方分层：`UI`（MVVM `ChangeNotifier` + `ListenableBuilder`）→ `Domain`（UseCase & Model）→ `Data`（Repository & Service）。
+- **架构**：分层架构：`UI`（`ConsumerWidget` + `Riverpod`）→ `Domain`（UseCase & Model）→ `Data`（Repository & Service）。
 
 ## 3. Flutter 闯关式学习路线 & 当前进度
 
@@ -36,8 +38,8 @@
 | 第 1 关 | 创建工程，对照 Figma 01 页画出「极简日常」上半屏静态大字区 | `Scaffold`、`SafeArea`、`Column`/`Row`、`Padding`、`Container`/`BoxDecoration`、`TextStyle` | ✅ 已完成 |
 | 第 2 关 | 实现右上角「建筑模式 ⇄ 方位模式」点击切换 & 底部 `分享位置` / `SOS` 栏 | `StatefulWidget`、`setState`、`Expanded`、按钮点击事件 | ✅ 已完成 |
 | 第 3 关 | 绘制无边框极简小地图锚点 + 模拟朝向滑块（体验转身刷新左右建筑） | `Stack`/`Positioned`、`CustomPainter`、纯 Dart 相对方位角算法与单元测试 | 待开始 |
-| 第 4 关 | 完成 03 紧急救援纯黑页、04 SOS 强光频闪页、05 底部极简分享弹窗 | `Navigator` 页面跳转、`ThemeData` 主题、`showModalBottomSheet`、`AnimationController` | ⬜ 待解锁 |
-| 第 5 关 | 接入真 GPS、手机罗盘、高德逆地理编码 API 与微信/QQ 系统分享 | Android 权限配置、异步 `Future`/`Stream`、`dio` 网络请求、`ChangeNotifier` 分层架构、`share_plus` | ⬜ 待解锁 |
+| 第 4 关 | 完成 03 紧急救援纯黑页、04 SOS 强光频闪页、05 底部极简分享弹窗 | `go_router` 声明式路由、`ThemeData` 主题、`showModalBottomSheet`、`AnimationController` | ⬜ 待解锁 |
+| 第 5 关 | 接入真 GPS、手机罗盘、高德逆地理编码 API 与微信/QQ 系统分享 | Android 权限配置、异步 `Future`/`Stream`、`dio` 网络请求、`Riverpod` 状态管理与分层架构、`share_plus` | ⬜ 待解锁 |
 | 第 6 关 | 开发 06 Android 桌面小组件（4×2 & 2×2）与桌面静默刷新 | `home_widget`、Flutter 与 Android 原生（Kotlin `AppWidgetProvider`）数据互通 | ⬜ 待解锁 |
 
 ## 4. 新设备快速继续指南
