@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_code_locator/flutter_code_locator.dart';
 
 void main() {
-  runApp(const MaterialApp(home: QuickLocateApp()));
+  runApp(const CodeLocator(child: MaterialApp(home: QuickLocateApp())));
 }
 
 class QuickLocateApp extends StatelessWidget {
@@ -22,19 +23,26 @@ class QuickLocateApp extends StatelessWidget {
                 Container(
                   height: 8,
                   width: 8,
-                  decoration: BoxDecoration(color: const Color(0xFF10B981), shape: BoxShape.circle),
+                  decoration: BoxDecoration(
+                      color: const Color(0xFF10B981), shape: BoxShape.circle),
                 ),
                 const SizedBox(
                   width: 6,
                 ),
                 Text(
                   "深圳罗湖 · 精度 4m",
-                  style: TextStyle(color: Color(0xFF64748B), fontSize: 14, fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                      color: Color(0xFF64748B),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500),
                 ),
               ]),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(color: Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(999)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                    color: Color(0xFFF1F5F9),
+                    borderRadius: BorderRadius.circular(999)),
                 child: Text(
                   '建筑模式 ⇄',
                   style: TextStyle(
@@ -51,16 +59,27 @@ class QuickLocateApp extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('万象城 1号门', style: TextStyle(color: Color(0xFF0F172A), fontSize: 32, fontWeight: FontWeight.w900)),
+                  Text('万象城 1号门',
+                      style: TextStyle(
+                          color: Color(0xFF0F172A),
+                          fontSize: 32,
+                          fontWeight: FontWeight.w900)),
                   SizedBox(height: 2),
                   Text(
                     '星巴克门口',
-                    style: TextStyle(color: Color(0xFF2563EB), fontSize: 32, fontWeight: FontWeight.w900),
+                    style: TextStyle(
+                        color: Color(0xFF2563EB),
+                        fontSize: 32,
+                        fontWeight: FontWeight.w900),
                   ),
                   SizedBox(
                     height: 12,
                   ),
-                  Text('右手20米 7-11  ·  正对面 中国银行', style: TextStyle(color: Color(0xFF475569), fontSize: 16, fontWeight: FontWeight.bold)),
+                  Text('右手20米 7-11  ·  正对面 中国银行',
+                      style: TextStyle(
+                          color: Color(0xFF475569),
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold)),
                 ],
               ),
             )
